@@ -1,14 +1,12 @@
 ---
 title: "The 90/10 Principle in AI Use-Case Generation"
-description: "Draft technical note on designing the AI Data Use Case Accelerator: letting AI draft ~90% of technical artifacts while keeping the critical 10% under human engineering review."
+description: "Technical note on designing the AI Data Use Case Accelerator: letting AI draft ~90% of technical artifacts while keeping the critical 10% under human engineering review."
 pubDate: 2026-11-12
 lang: "en"
 category: "Applied AI"
 readingTime: "4 min"
 draft: false
 ---
-
-> **Draft note:** Seeded technical post reflecting the real architecture and KPIs of the Hackathon Atmira project so you can refine or expand it directly in Markdown.
 
 Turning a raw business problem and a messy dataset into a structured technical proposal typically takes days of meetings, manual modeling, boilerplate pipelines, and documentation. During the **Hackathon Atmira** (`github.com/alarico97/Hackathon-Atmira`), we built the **AI Data Use Case Accelerator** in Python around a simple rule: **90% AI generation, 10% human engineering review**.
 

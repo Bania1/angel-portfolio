@@ -1,6 +1,6 @@
 ---
 title: "Lecciones desde Múnich: soporte con Inspekto e Industrial Edge en el AI & Robotics Hackathon"
-description: "Borrador de notas técnicas tras 72 horas en el hackathon Kicks for Edge de Múnich apoyando a GARANT MASCHINEN en robótica flexible e inspección visual."
+description: "Notas técnicas tras 72 horas en el hackathon Kicks for Edge de Múnich apoyando a GARANT MASCHINEN en robótica flexible e inspección visual."
 pubDate: 2026-11-04
 lang: "es"
 category: "Industrial Edge"
@@ -8,7 +8,6 @@ readingTime: "4 min"
 draft: false
 ---
 
-> **Nota de borrador:** Artículo base preparado con los hitos reales del hackathon para que puedas ajustarlo con anécdotas o detalles propios antes de publicar tu versión final.
 
 Durante 72 horas en el **AI & Robotics Hackathon de Múnich (Kicks for Edge, octubre de 2026)** trabajamos junto a equipos industriales enfrentándose a retos reales de planta. En mi caso, di soporte experto en dos frentes complementarios: **Inspekto** junto a **GARANT MASCHINEN**, y **Siemens Industrial Edge + Industrial AI Suite** para el equipo de inspección visual.
 
