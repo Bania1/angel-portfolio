@@ -1,0 +1,74 @@
+---
+import { uiStrings, type Lang } from '../i18n/translations';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = uiStrings[lang].impact;
+const primaryMetrics = t.items.slice(0, 2);
+const secondaryMetrics = t.items.slice(2);
+---
+
+<section id="impact" class="border-b border-[var(--border)]">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+    <div class="grid gap-6 lg:grid-cols-12 lg:items-end mb-10 sm:mb-12">
+      <div class="lg:col-span-6">
+        <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.025em] leading-[1.1] text-[var(--fg)]">
+          {t.title}
+        </h2>
+      </div>
+      <div class="lg:col-span-6">
+        <p class="text-sm sm:text-base text-[var(--fg-muted)] leading-relaxed max-w-[54ch] lg:ml-auto">
+          {t.subtitle}
+        </p>
+      </div>
+    </div>
+
+    <!-- Commissioning benchmark ledger (shared 1px hairline grid) -->
+    <div class="border border-[var(--border)] bg-[var(--bg-elevated)] rounded-[2px]">
+      <!-- Primary row: 2 wide shop-floor figures -->
+      <div class="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[var(--border)] border-b border-[var(--border)]">
+        {
+          primaryMetrics.map((item) => (
+            <article class="p-6 sm:p-9 flex flex-col justify-between gap-6">
+              <p class="font-mono-tech tabular-metrics text-4xl sm:text-5xl font-medium tracking-tight text-[var(--accent-ink)]">
+                {item.value}
+              </p>
+              <div class="space-y-1.5">
+                <h3 class="text-base sm:text-lg font-semibold text-[var(--fg)] leading-snug">
+                  {item.label}
+                </h3>
+                <p class="text-sm text-[var(--fg-muted)] leading-relaxed max-w-[46ch]">
+                  {item.detail}
+                </p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <!-- Secondary row: 3 concise validation figures -->
+      <div class="grid sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border)] bg-[var(--bg)]">
+        {
+          secondaryMetrics.map((item) => (
+            <article class="p-6 sm:p-7 flex flex-col justify-between gap-5">
+              <p class="font-mono-tech tabular-metrics text-3xl sm:text-[2.25rem] font-medium tracking-tight text-[var(--fg)]">
+                {item.value}
+              </p>
+              <div class="space-y-1">
+                <h3 class="text-sm sm:text-base font-semibold text-[var(--fg)] leading-snug">
+                  {item.label}
+                </h3>
+                <p class="text-xs sm:text-sm text-[var(--fg-muted)] leading-relaxed">
+                  {item.detail}
+                </p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

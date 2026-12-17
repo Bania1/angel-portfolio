@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogIndexView from '../../components/BlogIndexView.astro';
+import { uiStrings } from '../../i18n/translations';
+---
+
+<BaseLayout
+  lang="es"
+  title={`Blog — ${uiStrings.es.siteTitle}`}
+  description={uiStrings.es.blog.subtitle}
+  esPath="/blog"
+  enPath="/en/blog"
+>
+  <BlogIndexView lang="es" />
+</BaseLayout>

@@ -1,0 +1,184 @@
+---
+import { uiStrings, type Lang } from '../i18n/translations';
+import { caseStudiesData, secondaryProjectsData } from '../data/portfolio';
+import ProjectVisual from './ProjectVisual.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = uiStrings[lang].projects;
+const studies = caseStudiesData[lang];
+const featured = studies[0];
+const restStudies = studies.slice(1);
+const secondary = secondaryProjectsData[lang];
+---
+
+<section id="projects" class="border-b border-[var(--border)]">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10 sm:mb-12">
+      <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.025em] leading-[1.1] text-[var(--fg)]">
+        {t.title}
+      </h2>
+      <p class="text-sm sm:text-base text-[var(--fg-muted)] max-w-[46ch]">
+        {t.subtitle}
+      </p>
+    </div>
+
+    <!-- Primary Featured Case Study (full-width horizontal split) -->
+    {
+      featured && (
+        <article class="panel-surface rounded-[2px] p-6 sm:p-8 lg:p-10 grid gap-8 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-5">
+            <ProjectVisual projectId={featured.id} />
+          </div>
+
+          <div class="lg:col-span-7 space-y-6">
+            <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-[var(--border)]">
+              <div>
+                <p class="text-xs font-medium text-[var(--accent-ink)]">{featured.subtitle}</p>
+                <h3 class="text-xl sm:text-3xl font-semibold tracking-tight text-[var(--fg)] mt-1">
+                  {featured.title}
+                </h3>
+              </div>
+
+              {featured.repoUrl && (
+                <a
+                  href={featured.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-secondary text-xs py-2 px-3.5"
+                >
+                  {t.viewRepo}
+                </a>
+              )}
+            </div>
+
+            <div class="grid gap-6 sm:grid-cols-2 text-sm">
+              <div class="space-y-1.5">
+                <p class="text-xs font-medium text-[var(--fg-dim)]">{t.problemLabel}</p>
+                <p class="text-[var(--fg-muted)] leading-relaxed">{featured.problem}</p>
+              </div>
+              <div class="space-y-1.5">
+                <p class="text-xs font-medium text-[var(--fg-dim)]">{t.contributionLabel}</p>
+                <p class="text-[var(--fg-muted)] leading-relaxed">{featured.contribution}</p>
+              </div>
+            </div>
+
+            <div class="border-t border-[var(--border)] pt-4 space-y-2.5">
+              <p class="text-xs font-medium text-[var(--fg-dim)]">{t.impactLabel}</p>
+              <ul class="grid gap-2 sm:grid-cols-2 text-sm text-[var(--fg)]">
+                {featured.impact.map((kpi) => (
+                  <li class="flex items-start gap-2">
+                    <span class="mt-2 w-1.5 h-1.5 bg-[var(--accent-ink)] shrink-0" aria-hidden="true"></span>
+                    <span>{kpi}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5 pt-1">
+              <span class="text-xs text-[var(--fg-dim)] mr-1">{t.stackLabel}:</span>
+              {featured.stack.map((tech) => (
+                <span class="px-2 py-0.5 rounded-[2px] text-xs font-mono-tech border border-[var(--border)] bg-[var(--bg)] text-[var(--fg-muted)]">
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+        </article>
+      )
+    }
+
+    <!-- Secondary Case Studies (2-column hairline-divided specification sheet) -->
+    <div class="mt-6 grid lg:grid-cols-2 border border-[var(--border)] rounded-[2px] divide-y lg:divide-y-0 lg:divide-x divide-[var(--border)] bg-[var(--bg)]">
+      {
+        restStudies.map((project) => (
+          <article class="p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div class="space-y-6">
+              <ProjectVisual projectId={project.id} />
+
+              <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[var(--border)]">
+                <div>
+                  <p class="text-xs font-medium text-[var(--accent-ink)]">{project.subtitle}</p>
+                  <h3 class="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--fg)] mt-1">
+                    {project.title}
+                  </h3>
+                </div>
+                {project.repoUrl && (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-secondary text-xs py-1.5 px-3"
+                  >
+                    {t.viewRepo}
+                  </a>
+                )}
+              </div>
+
+              <div class="space-y-4 text-sm">
+                <div class="space-y-1">
+                  <p class="text-xs font-medium text-[var(--fg-dim)]">{t.problemLabel}</p>
+                  <p class="text-[var(--fg-muted)] leading-relaxed">{project.problem}</p>
+                </div>
+                <div class="space-y-1">
+                  <p class="text-xs font-medium text-[var(--fg-dim)]">{t.contributionLabel}</p>
+                  <p class="text-[var(--fg-muted)] leading-relaxed">{project.contribution}</p>
+                </div>
+              </div>
+
+              <div class="border-t border-[var(--border)] pt-4 space-y-2">
+                <p class="text-xs font-medium text-[var(--fg-dim)]">{t.impactLabel}</p>
+                <ul class="space-y-1.5 text-sm text-[var(--fg)]">
+                  {project.impact.map((kpi) => (
+                    <li class="flex items-start gap-2">
+                      <span class="mt-2 w-1.5 h-1.5 bg-[var(--accent-ink)] shrink-0" aria-hidden="true"></span>
+                      <span>{kpi}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[var(--border)]">
+              <span class="text-xs text-[var(--fg-dim)] mr-1">{t.stackLabel}:</span>
+              {project.stack.map((tech) => (
+                <span class="px-2 py-0.5 rounded-[2px] text-xs font-mono-tech border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--fg-muted)]">
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <!-- Additional technical builds: compact 2-column specification row -->
+    <div class="mt-12">
+      <h3 class="text-xs font-medium text-[var(--fg-dim)] pb-3 border-b border-[var(--border-strong)]">
+        {t.secondaryTitle}
+      </h3>
+      <div class="grid sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border)] border-b border-[var(--border)]">
+        {
+          secondary.map((item, idx) => (
+            <article class:list={['py-6 flex flex-col justify-between gap-4', idx === 0 ? 'sm:pr-8' : 'sm:pl-8']}>
+              <div class="space-y-1.5">
+                <h4 class="text-base font-semibold text-[var(--fg)]">{item.title}</h4>
+                <p class="text-sm text-[var(--fg-muted)] leading-relaxed">{item.description}</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                {item.stack.map((tech) => (
+                  <span class="px-2 py-0.5 rounded-[2px] text-xs font-mono-tech border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--fg-muted)]">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

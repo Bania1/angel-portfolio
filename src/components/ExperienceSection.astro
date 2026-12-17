@@ -1,0 +1,113 @@
+---
+import { uiStrings, type Lang } from '../i18n/translations';
+import { experienceData, educationData } from '../data/portfolio';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = uiStrings[lang].experience;
+const roles = experienceData[lang];
+const education = educationData[lang];
+---
+
+<section id="experience" class="border-b border-[var(--border)] bg-[var(--bg-elevated)]/45">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+    <div class="grid gap-12 lg:grid-cols-12 items-start" data-pin-container>
+      <!-- Pinned left column (GSAP ScrollTrigger pin on desktop) -->
+      <div class="lg:col-span-4 space-y-8" data-pin-element>
+        <div class="space-y-3">
+          <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.025em] leading-[1.1] text-[var(--fg)]">
+            {t.title}
+          </h2>
+          <p class="text-sm sm:text-base text-[var(--fg-muted)] leading-relaxed">
+            {t.subtitle}
+          </p>
+        </div>
+
+        <div class="border-l-2 border-[var(--accent)] pl-4 space-y-3">
+          <p class="text-base font-semibold tracking-tight text-[var(--fg)]">
+            {t.pinHeadline}
+          </p>
+          <ul class="space-y-2.5 text-sm text-[var(--fg-muted)] leading-relaxed">
+            {
+              t.pinPoints.map((point) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1.5 h-1.5 bg-[var(--accent-ink)] shrink-0" aria-hidden="true"></span>
+                  <span>{point}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right narrative specification column -->
+      <div class="lg:col-span-8 space-y-12">
+        <div>
+          <h3 class="text-xs font-medium text-[var(--fg-dim)] pb-3 border-b border-[var(--border-strong)]">
+            {t.rolesTitle}
+          </h3>
+          <div class="divide-y divide-[var(--border)]">
+            {
+              roles.map((item) => (
+                <article class="py-7 first:pt-6 last:pb-2 space-y-4">
+                  <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5">
+                    <div>
+                      <h4 class="text-lg sm:text-xl font-semibold tracking-tight text-[var(--fg)]">
+                        {item.role}
+                      </h4>
+                      <p class="text-sm font-medium text-[var(--accent-ink)] mt-0.5">
+                        {item.company}
+                      </p>
+                    </div>
+                    <div class="sm:text-right font-mono-tech text-xs text-[var(--fg-dim)] shrink-0">
+                      <p>{item.period}</p>
+                      <p class="mt-0.5">{item.location}</p>
+                    </div>
+                  </div>
+
+                  <ul class="space-y-2 text-sm text-[var(--fg-muted)] leading-relaxed max-w-[68ch]">
+                    {item.highlights.map((hl) => (
+                      <li class="flex items-start gap-2.5">
+                        <span class="text-[var(--fg-dim)] select-none shrink-0" aria-hidden="true">—</span>
+                        <span>{hl}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div class="pt-1 flex flex-wrap gap-1.5">
+                    {item.tags.map((tag) => (
+                      <span class="px-2 py-0.5 rounded-[2px] text-xs font-mono-tech border border-[var(--border)] bg-[var(--bg)] text-[var(--fg-muted)]">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-medium text-[var(--fg-dim)] pb-3 border-b border-[var(--border-strong)]">
+            {t.educationTitle}
+          </h3>
+          <div class="grid sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border)] border-b border-[var(--border)]">
+            {
+              education.map((edu, idx) => (
+                <article class:list={['py-6 space-y-1.5', idx === 0 ? 'sm:pr-6' : 'sm:pl-6']}>
+                  <p class="font-mono-tech text-xs text-[var(--accent-ink)]">{edu.period}</p>
+                  <h4 class="text-base font-semibold text-[var(--fg)]">{edu.degree}</h4>
+                  <p class="text-sm text-[var(--fg-muted)]">{edu.institution}</p>
+                  <p class="text-xs text-[var(--fg-dim)] leading-relaxed pt-1">{edu.detail}</p>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogArticleView from '../../components/BlogArticleView.astro';
+import { person } from '../../data/portfolio';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog')).filter(
+    (post) => !post.data.draft && post.data.lang === 'es'
+  );
+  return posts.map((post) => ({
+    params: { slug: post.id.replace(/^es\//, '') },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const slug = post.id.replace(/^es\//, '');
+---
+
+<BaseLayout
+  lang="es"
+  title={`${post.data.title} — ${person.name}`}
+  description={post.data.description}
+  esPath={`/blog/${slug}`}
+  enPath="/en/blog"
+  ogType="article"
+>
+  <BlogArticleView post={post} lang="es" />
+</BaseLayout>

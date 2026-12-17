@@ -1,0 +1,153 @@
+---
+import { uiStrings, type Lang } from '../i18n/translations';
+import { person } from '../data/portfolio';
+
+interface Props {
+  lang: Lang;
+  esPath: string;
+  enPath: string;
+}
+
+const { lang, esPath, enPath } = Astro.props;
+const t = uiStrings[lang].nav;
+const homePrefix = lang === 'es' ? '/' : '/en/';
+const blogHref = lang === 'es' ? '/blog' : '/en/blog';
+---
+
+<header class="sticky top-0 z-50 bg-[var(--bg)] border-b border-[var(--border)]">
+  <nav
+    class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4"
+    aria-label={lang === 'es' ? 'Navegación principal' : 'Main navigation'}
+  >
+    <a
+      href={homePrefix}
+      class="flex items-center gap-3 text-sm font-semibold tracking-tight text-[var(--fg)] hover:text-[var(--accent-ink)] transition-colors"
+    >
+      <span class="w-1.5 h-4 bg-[var(--accent)] inline-block shrink-0" aria-hidden="true"></span>
+      <span class="hidden sm:inline">{person.name.split(' ').slice(0, 2).join(' ')}</span>
+      <span class="sm:hidden">A. Bauste</span>
+      <span class="hidden lg:inline font-normal text-xs text-[var(--fg-dim)] border-l border-[var(--border)] pl-3">
+        Industrial Edge
+      </span>
+    </a>
+
+    <div class="hidden md:flex items-center gap-6 text-sm text-[var(--fg-muted)]">
+      <a href={`${homePrefix}#impact`} class="py-1 border-b border-transparent hover:border-[var(--accent-ink)] hover:text-[var(--fg)] transition-colors">{t.impact}</a>
+      <a href={`${homePrefix}#experience`} class="py-1 border-b border-transparent hover:border-[var(--accent-ink)] hover:text-[var(--fg)] transition-colors">{t.experience}</a>
+      <a href={`${homePrefix}#projects`} class="py-1 border-b border-transparent hover:border-[var(--accent-ink)] hover:text-[var(--fg)] transition-colors">{t.projects}</a>
+      <a href={blogHref} class="py-1 border-b border-transparent hover:border-[var(--accent-ink)] hover:text-[var(--fg)] transition-colors">{t.blog}</a>
+      <a href={`${homePrefix}#about`} class="py-1 border-b border-transparent hover:border-[var(--accent-ink)] hover:text-[var(--fg)] transition-colors">{t.about}</a>
+      <a href={`${homePrefix}#contact`} class="py-1 border-b border-transparent hover:border-[var(--accent-ink)] hover:text-[var(--fg)] transition-colors">{t.contact}</a>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <div
+        class="inline-flex items-center border border-[var(--border)] bg-[var(--bg-elevated)] rounded-[2px] text-xs font-mono-tech"
+        role="group"
+        aria-label={lang === 'es' ? 'Selector de idioma' : 'Language switcher'}
+      >
+        <a
+          href={esPath}
+          hreflang="es"
+          class:list={[
+            'px-2.5 py-1.5 min-h-[36px] inline-flex items-center transition-colors',
+            lang === 'es'
+              ? 'bg-[var(--accent)] text-white font-medium'
+              : 'text-[var(--fg-muted)] hover:text-[var(--fg)]',
+          ]}
+          aria-current={lang === 'es' ? 'page' : undefined}
+        >
+          ES
+        </a>
+        <a
+          href={enPath}
+          hreflang="en"
+          class:list={[
+            'px-2.5 py-1.5 min-h-[36px] inline-flex items-center border-l border-[var(--border)] transition-colors',
+            lang === 'en'
+              ? 'bg-[var(--accent)] text-white font-medium'
+              : 'text-[var(--fg-muted)] hover:text-[var(--fg)]',
+          ]}
+          aria-current={lang === 'en' ? 'page' : undefined}
+        >
+          EN
+        </a>
+      </div>
+
+      <button
+        type="button"
+        id="theme-toggle"
+        class="w-11 h-11 sm:w-10 sm:h-10 inline-flex items-center justify-center rounded-[2px] border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+        aria-label={t.themeToggle}
+        title={t.themeToggle}
+      >
+        <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        class="md:hidden w-11 h-11 inline-flex items-center justify-center rounded-[2px] border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors cursor-pointer"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label={t.menuOpen}
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <div
+    id="mobile-menu"
+    class="hidden md:hidden border-t border-[var(--border)] bg-[var(--bg)] px-5 py-2 divide-y divide-[var(--border)] text-sm"
+  >
+    <a href={`${homePrefix}#impact`} class="block py-3 text-[var(--fg-muted)] hover:text-[var(--fg)]">{t.impact}</a>
+    <a href={`${homePrefix}#experience`} class="block py-3 text-[var(--fg-muted)] hover:text-[var(--fg)]">{t.experience}</a>
+    <a href={`${homePrefix}#projects`} class="block py-3 text-[var(--fg-muted)] hover:text-[var(--fg)]">{t.projects}</a>
+    <a href={blogHref} class="block py-3 text-[var(--fg-muted)] hover:text-[var(--fg)]">{t.blog}</a>
+    <a href={`${homePrefix}#about`} class="block py-3 text-[var(--fg-muted)] hover:text-[var(--fg)]">{t.about}</a>
+    <a href={`${homePrefix}#contact`} class="block py-3 text-[var(--fg-muted)] hover:text-[var(--fg)]">{t.contact}</a>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const themeBtn = document.getElementById('theme-toggle');
+    themeBtn?.addEventListener('click', () => {
+      const root = document.documentElement;
+      const isDark = root.classList.contains('dark');
+      if (isDark) {
+        root.classList.remove('dark');
+        root.classList.add('light');
+        localStorage.setItem('theme', 'light');
+      } else {
+        root.classList.remove('light');
+        root.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn?.addEventListener('click', () => {
+      const isHidden = mobileMenu?.classList.contains('hidden');
+      mobileMenu?.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+    });
+
+    mobileMenu?.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuBtn?.setAttribute('aria-expanded', 'false');
+      });
+    });
+  })();
+</script>

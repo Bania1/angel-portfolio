@@ -1,0 +1,156 @@
+---
+import { getCollection } from 'astro:content';
+import { uiStrings, type Lang } from '../i18n/translations';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = uiStrings[lang].blog;
+
+const posts = (await getCollection('blog'))
+  .filter((post) => !post.data.draft && post.data.lang === lang)
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+
+const categories = Array.from(new Set(posts.map((p) => p.data.category)));
+const blogBase = lang === 'es' ? '/blog' : '/en/blog';
+const homeHref = lang === 'es' ? '/' : '/en/';
+const altBlogHref = lang === 'es' ? '/en/blog' : '/blog';
+const altBlogLabel =
+  lang === 'es' ? 'Artículos en inglés (/en/blog)' : 'Spanish articles (/blog)';
+
+function stripLangPrefix(id: string): string {
+  return id.replace(/^(es|en)\//, '');
+}
+---
+
+<section class="max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+  <div class="mb-10 space-y-6 pb-8 border-b border-[var(--border-strong)]">
+    <a
+      href={homeHref}
+      class="inline-flex items-center gap-2 text-xs font-medium text-[var(--fg-dim)] hover:text-[var(--accent-ink)] transition-colors"
+    >
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M19 12H5M12 19l-7-7 7-7"></path>
+      </svg>
+      {t.backHome}
+    </a>
+
+    <div class="space-y-3">
+      <h1 class="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.06] text-[var(--fg)]">
+        {t.title}
+      </h1>
+      <p class="text-base sm:text-lg text-[var(--fg-muted)] max-w-[58ch] leading-relaxed">
+        {t.subtitle}
+      </p>
+    </div>
+
+    <div class="pt-2 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-1.5" id="blog-category-filters">
+        <button
+          type="button"
+          data-category="all"
+          class="category-btn px-3 py-1.5 rounded-[2px] text-xs font-medium bg-[var(--accent)] text-white transition-colors cursor-pointer"
+        >
+          {t.allCategories}
+        </button>
+        {
+          categories.map((cat) => (
+            <button
+              type="button"
+              data-category={cat}
+              class="category-btn px-3 py-1.5 rounded-[2px] text-xs font-medium border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--fg-muted)] hover:border-[var(--accent-ink)] hover:text-[var(--fg)] transition-colors cursor-pointer"
+            >
+              {cat}
+            </button>
+          ))
+        }
+      </div>
+
+      <a
+        href={altBlogHref}
+        class="text-xs font-medium text-[var(--accent-ink)] border-b border-transparent hover:border-[var(--accent-ink)] transition-colors"
+      >
+        {altBlogLabel}
+      </a>
+    </div>
+  </div>
+
+  {
+    posts.length === 0 ? (
+      <p class="text-[var(--fg-muted)]">{t.empty}</p>
+    ) : (
+      <div class="divide-y divide-[var(--border)] border-b border-[var(--border)]" id="blog-posts-list">
+        {posts.map((post) => {
+          const slug = stripLangPrefix(post.id);
+          const dateLabel = post.data.pubDate.toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+          });
+          return (
+            <article
+              data-post-category={post.data.category}
+              class="py-8 grid gap-4 md:grid-cols-12 md:items-baseline"
+            >
+              <div class="md:col-span-3 flex flex-wrap md:flex-col gap-x-4 gap-y-1 text-xs">
+                <span class="font-medium text-[var(--accent-ink)]">{post.data.category}</span>
+                <span class="font-mono-tech text-[var(--fg-dim)]">
+                  {dateLabel} · {post.data.readingTime}
+                </span>
+              </div>
+
+              <div class="md:col-span-7 space-y-2.5">
+                <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--fg)] leading-snug">
+                  <a href={`${blogBase}/${slug}`} class="hover:text-[var(--accent-ink)] transition-colors">
+                    {post.data.title}
+                  </a>
+                </h2>
+                <p class="text-sm sm:text-base text-[var(--fg-muted)] leading-relaxed max-w-[62ch]">
+                  {post.data.description}
+                </p>
+              </div>
+
+              <div class="md:col-span-2 md:text-right">
+                <a
+                  href={`${blogBase}/${slug}`}
+                  class="inline-flex items-center text-sm font-medium text-[var(--accent-ink)] border-b border-transparent hover:border-[var(--accent-ink)] transition-colors"
+                >
+                  {t.readArticle}
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    )
+  }
+</section>
+
+<script is:inline>
+  (() => {
+    const buttons = document.querySelectorAll('.category-btn');
+    const cards = document.querySelectorAll('[data-post-category]');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-category');
+        buttons.forEach((b) => {
+          b.classList.remove('bg-[var(--accent)]', 'text-white');
+          b.classList.add('border', 'border-[var(--border)]', 'bg-[var(--bg-elevated)]', 'text-[var(--fg-muted)]');
+        });
+        btn.classList.add('bg-[var(--accent)]', 'text-white');
+        btn.classList.remove('border', 'border-[var(--border)]', 'bg-[var(--bg-elevated)]', 'text-[var(--fg-muted)]');
+
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-post-category');
+          if (selected === 'all' || cat === selected) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  })();
+</script>

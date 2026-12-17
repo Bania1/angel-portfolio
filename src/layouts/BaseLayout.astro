@@ -1,0 +1,155 @@
+---
+import '../styles/global.css';
+import { uiStrings, type Lang } from '../i18n/translations';
+import { person } from '../data/portfolio';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  esPath?: string;
+  enPath?: string;
+  ogType?: 'website' | 'article';
+}
+
+const {
+  lang,
+  title = uiStrings[lang].siteTitle,
+  description = uiStrings[lang].siteDescription,
+  esPath = '/',
+  enPath = '/en/',
+  ogType = 'website',
+} = Astro.props;
+
+const siteOrigin = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://angelbauste.dev';
+const currentPath = lang === 'es' ? esPath : enPath;
+const canonicalUrl = `${siteOrigin}${currentPath}`;
+const esUrl = `${siteOrigin}${esPath}`;
+const enUrl = `${siteOrigin}${enPath}`;
+const ogImageUrl = `${siteOrigin}${person.photo}`;
+---
+
+<!doctype html>
+<html lang={lang} class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={person.name} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="es" href={esUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={esUrl} />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%230e1113'/%3E%3Crect x='9' y='9' width='14' height='14' fill='none' stroke='%23009999' stroke-width='2.5'/%3E%3Crect x='14' y='14' width='4' height='4' fill='%23009999'/%3E%3C/svg%3E" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script is:inline>
+      (() => {
+        try {
+          const stored = localStorage.getItem('theme');
+          const root = document.documentElement;
+          if (stored === 'light') {
+            root.classList.remove('dark');
+            root.classList.add('light');
+          } else {
+            root.classList.remove('light');
+            root.classList.add('dark');
+          }
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-[2px] focus:bg-[var(--accent)] focus:text-white focus:text-sm focus:font-medium"
+    >
+      {lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}
+    </a>
+
+    <Navbar lang={lang} esPath={esPath} enPath={enPath} />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer lang={lang} />
+
+    <script>
+      import Lenis from 'lenis';
+      import gsap from 'gsap';
+      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!prefersReducedMotion) {
+        const lenis = new Lenis({
+          duration: 0.95,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+        });
+
+        lenis.on('scroll', ScrollTrigger.update);
+
+        gsap.ticker.add((time) => {
+          lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener('click', (e) => {
+            const href = anchor.getAttribute('href');
+            if (!href || href === '#') return;
+            const target = document.querySelector(href);
+            if (target instanceof HTMLElement) {
+              e.preventDefault();
+              lenis.scrollTo(target, { offset: -64 });
+            }
+          });
+        });
+
+        // One purposeful desktop scroll-pin for the Experience summary column
+        const mm = gsap.matchMedia();
+        mm.add('(min-width: 1024px)', () => {
+          const pinContainer = document.querySelector('[data-pin-container]');
+          const pinElement = document.querySelector('[data-pin-element]');
+          if (pinContainer && pinElement) {
+            ScrollTrigger.create({
+              trigger: pinContainer,
+              start: 'top 96px',
+              end: 'bottom 78%',
+              pin: pinElement,
+              pinSpacing: false,
+            });
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

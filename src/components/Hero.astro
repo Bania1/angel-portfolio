@@ -1,0 +1,310 @@
+---
+import { uiStrings, type Lang } from '../i18n/translations';
+import { person } from '../data/portfolio';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = uiStrings[lang].hero;
+const initialLayer = t.layers[0];
+---
+
+<section id="hero" class="relative border-b border-[var(--border)] drafting-grid">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20 lg:py-24">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-12 items-start">
+      <!-- Left editorial column -->
+      <div class="lg:col-span-7 flex flex-col justify-between space-y-8">
+        <div class="space-y-5">
+          <p class="hero-enter text-sm font-medium text-[var(--accent-ink)] tracking-tight">
+            {t.roleLine}
+          </p>
+
+          <h1 class="hero-enter text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold tracking-[-0.03em] leading-[1.04] text-[var(--fg)]">
+            {t.name}
+          </h1>
+
+          <p class="hero-enter text-lg sm:text-xl font-medium text-[var(--fg)] tracking-[-0.01em]">
+            {t.headline}
+          </p>
+
+          <p class="hero-enter text-base sm:text-lg text-[var(--fg-muted)] leading-relaxed max-w-[58ch]">
+            {t.tagline}
+          </p>
+
+          <div class="hero-enter pt-2 flex flex-wrap items-center gap-3">
+            <a href="#projects" class="btn-primary w-full sm:w-auto">
+              {t.ctaProjects}
+            </a>
+            <a href="#contact" class="btn-secondary w-full sm:w-auto">
+              {t.ctaContact}
+            </a>
+          </div>
+        </div>
+
+        <!-- Compact engineer dossier block with portrait -->
+        <div class="hero-enter pt-6 border-t border-[var(--border)] flex flex-wrap sm:flex-nowrap items-center gap-5">
+          <div class="shrink-0 border border-[var(--border-strong)] bg-[var(--bg-inset)] p-1 rounded-[2px]">
+            <img
+              src={person.photo}
+              alt={person.name}
+              width="76"
+              height="76"
+              loading="eager"
+              decoding="async"
+              class="w-[76px] h-[76px] object-cover object-[22%_18%] block"
+            />
+          </div>
+
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-sm flex-1 min-w-0">
+            <div>
+              <dt class="text-xs text-[var(--fg-dim)]">{t.locationLabel}</dt>
+              <dd class="font-medium text-[var(--fg)] mt-0.5">{t.locationValue}</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-[var(--fg-dim)]">{t.focusLabel}</dt>
+              <dd class="font-mono-tech text-xs text-[var(--fg-muted)] mt-1">{t.focusValue}</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <!-- Right interactive commissioning topology schematic -->
+      <div class="lg:col-span-5 hero-enter">
+        <div class="panel-surface rounded-[2px] overflow-hidden" data-topology-panel>
+          <div class="px-4 py-3 border-b border-[var(--border)] bg-[var(--bg-inset)] flex items-center justify-between gap-3">
+            <span class="text-xs font-medium text-[var(--fg)]">{t.schematicTitle}</span>
+            <span class="font-mono-tech text-[11px] text-[var(--fg-dim)]">OT / EDGE / CLOUD</span>
+          </div>
+
+          <!-- Interactive SVG Topology Drawing -->
+          <div class="p-4 sm:p-5 bg-[var(--bg-inset)] border-b border-[var(--border)]">
+            <svg
+              viewBox="0 0 420 132"
+              class="w-full h-auto block"
+              role="img"
+              aria-label={t.schematicTitle}
+            >
+              <!-- Bus connectors -->
+              <line x1="126" y1="66" x2="152" y2="66" stroke="var(--border-strong)" stroke-width="1.5" />
+              <line x1="268" y1="66" x2="294" y2="66" stroke="var(--border-strong)" stroke-width="1.5" />
+              <line
+                x1="126"
+                y1="66"
+                x2="152"
+                y2="66"
+                stroke="var(--accent-ink)"
+                stroke-width="2"
+                class="topology-bus-line"
+              />
+              <line
+                x1="268"
+                y1="66"
+                x2="294"
+                y2="66"
+                stroke="var(--accent-ink)"
+                stroke-width="2"
+                class="topology-bus-line"
+              />
+
+              <!-- Node 1: OT -->
+              <g class="topology-node cursor-pointer" data-layer-trigger="ot">
+                <rect
+                  x="10"
+                  y="24"
+                  width="116"
+                  height="84"
+                  rx="2"
+                  fill="var(--bg-elevated)"
+                  stroke="var(--accent-ink)"
+                  stroke-width="1.5"
+                  data-node-rect="ot"
+                />
+                <text x="20" y="45" fill="var(--fg-dim)" font-size="9.5" class="font-mono-tech">OT LAYER</text>
+                <text x="20" y="65" fill="var(--fg)" font-size="11.5" font-weight="600">{lang === 'es' ? 'Planta OT' : 'Shop Floor'}</text>
+                <text x="20" y="82" fill="var(--fg-muted)" font-size="9.5" class="font-mono-tech">Inspekto · PLC</text>
+                <text x="20" y="96" fill="var(--accent-ink)" font-size="9.5" class="font-mono-tech">{lang === 'es' ? '2.400 / min' : '2,400 / min'}</text>
+              </g>
+
+              <!-- Node 2: Edge -->
+              <g class="topology-node cursor-pointer" data-layer-trigger="edge">
+                <rect
+                  x="152"
+                  y="24"
+                  width="116"
+                  height="84"
+                  rx="2"
+                  fill="var(--bg-elevated)"
+                  stroke="var(--border-strong)"
+                  stroke-width="1.25"
+                  data-node-rect="edge"
+                />
+                <text x="162" y="45" fill="var(--fg-dim)" font-size="9.5" class="font-mono-tech">EDGE NODE</text>
+                <text x="162" y="65" fill="var(--fg)" font-size="11.5" font-weight="600">Industrial Edge</text>
+                <text x="162" y="82" fill="var(--fg-muted)" font-size="9.5" class="font-mono-tech">OPC UA · MQTT</text>
+                <text x="162" y="96" fill="var(--fg-muted)" font-size="9.5" class="font-mono-tech">AI Suite</text>
+              </g>
+
+              <!-- Node 3: Cloud/Data -->
+              <g class="topology-node cursor-pointer" data-layer-trigger="cloud">
+                <rect
+                  x="294"
+                  y="24"
+                  width="116"
+                  height="84"
+                  rx="2"
+                  fill="var(--bg-elevated)"
+                  stroke="var(--border-strong)"
+                  stroke-width="1.25"
+                  data-node-rect="cloud"
+                />
+                <text x="304" y="45" fill="var(--fg-dim)" font-size="9.5" class="font-mono-tech">DATA / CLOUD</text>
+                <text x="304" y="65" fill="var(--fg)" font-size="11.5" font-weight="600">{lang === 'es' ? 'Analítica' : 'Analytics'}</text>
+                <text x="304" y="82" fill="var(--fg-muted)" font-size="9.5" class="font-mono-tech">Databricks</text>
+                <text x="304" y="96" fill="var(--fg-muted)" font-size="9.5" class="font-mono-tech">SQL · Python</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Layer tabs -->
+          <div class="grid grid-cols-3 border-b border-[var(--border)] bg-[var(--bg)]" role="tablist" aria-label={t.schematicTitle}>
+            {
+              t.layers.map((layer, idx) => (
+                <button
+                  type="button"
+                  role="tab"
+                  id={`tab-${layer.id}`}
+                  aria-controls={`panel-${layer.id}`}
+                  aria-selected={idx === 0 ? 'true' : 'false'}
+                  data-layer-tab={layer.id}
+                  class:list={[
+                    'px-2.5 py-2.5 min-h-[44px] text-[11px] font-mono-tech text-left transition-colors cursor-pointer border-b-2',
+                    idx > 0 && 'border-l border-l-[var(--border)]',
+                    idx === 0
+                      ? 'border-b-[var(--accent-ink)] text-[var(--fg)] bg-[var(--bg-elevated)] font-medium'
+                      : 'border-b-transparent text-[var(--fg-dim)] hover:text-[var(--fg)]',
+                  ]}
+                >
+                  {layer.tab}
+                </button>
+              ))
+            }
+          </div>
+
+          <!-- Active specification readout -->
+          <div class="p-4 sm:p-5 space-y-4">
+            {
+              t.layers.map((layer, idx) => (
+                <div
+                  role="tabpanel"
+                  id={`panel-${layer.id}`}
+                  aria-labelledby={`tab-${layer.id}`}
+                  data-layer-panel={layer.id}
+                  class:list={[idx !== 0 && 'hidden', 'space-y-3.5']}
+                >
+                  <div>
+                    <p class="text-sm font-semibold text-[var(--fg)]">{layer.heading}</p>
+                    <p class="text-xs text-[var(--fg-muted)] leading-relaxed mt-1">{layer.summary}</p>
+                  </div>
+
+                  <dl class="divide-y divide-[var(--border)] border-t border-[var(--border)] text-xs">
+                    {layer.specs.map((spec) => (
+                      <div class="py-2 flex items-baseline justify-between gap-4">
+                        <dt class="text-[var(--fg-dim)] shrink-0">{spec.k}</dt>
+                        <dd class="font-mono-tech text-[var(--fg)] text-right">{spec.v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              ))
+            }
+
+            <p class="text-[11px] text-[var(--fg-dim)] pt-1 border-t border-[var(--border)]">
+              {t.schematicNote}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .topology-bus-line {
+    stroke-dasharray: 5 5;
+    animation: busPulse 1.6s linear infinite;
+  }
+
+  @keyframes busPulse {
+    from {
+      stroke-dashoffset: 20;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .topology-bus-line {
+      animation: none;
+      stroke-dasharray: none;
+    }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReducedMotion) {
+    gsap.fromTo(
+      '.hero-enter',
+      { y: 12, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.55, stagger: 0.06, ease: 'power2.out', clearProps: 'transform' }
+    );
+  }
+
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-layer-tab]');
+  const triggers = document.querySelectorAll<SVGGElement>('[data-layer-trigger]');
+  const panels = document.querySelectorAll<HTMLElement>('[data-layer-panel]');
+  const rects = document.querySelectorAll<SVGRectElement>('[data-node-rect]');
+
+  function activateLayer(layerId: string) {
+    tabs.forEach((tab) => {
+      const active = tab.getAttribute('data-layer-tab') === layerId;
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      tab.classList.toggle('border-b-[var(--accent-ink)]', active);
+      tab.classList.toggle('text-[var(--fg)]', active);
+      tab.classList.toggle('bg-[var(--bg-elevated)]', active);
+      tab.classList.toggle('font-medium', active);
+      tab.classList.toggle('border-b-transparent', !active);
+      tab.classList.toggle('text-[var(--fg-dim)]', !active);
+    });
+
+    panels.forEach((panel) => {
+      const active = panel.getAttribute('data-layer-panel') === layerId;
+      panel.classList.toggle('hidden', !active);
+    });
+
+    rects.forEach((rect) => {
+      const active = rect.getAttribute('data-node-rect') === layerId;
+      rect.setAttribute('stroke', active ? 'var(--accent-ink)' : 'var(--border-strong)');
+      rect.setAttribute('stroke-width', active ? '1.5' : '1.25');
+    });
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const id = tab.getAttribute('data-layer-tab');
+      if (id) activateLayer(id);
+    });
+  });
+
+  triggers.forEach((node) => {
+    node.addEventListener('click', () => {
+      const id = node.getAttribute('data-layer-trigger');
+      if (id) activateLayer(id);
+    });
+  });
+</script>
