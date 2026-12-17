@@ -23,11 +23,14 @@ const {
   ogType = 'website',
 } = Astro.props;
 
-const siteOrigin = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://angelbauste.dev';
-const currentPath = lang === 'es' ? esPath : enPath;
+const siteOrigin = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://bania1.github.io';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const esFullPath = `${base}${esPath}`;
+const enFullPath = `${base}${enPath}`;
+const currentPath = lang === 'es' ? esFullPath : enFullPath;
 const canonicalUrl = `${siteOrigin}${currentPath}`;
-const esUrl = `${siteOrigin}${esPath}`;
-const enUrl = `${siteOrigin}${enPath}`;
+const esUrl = `${siteOrigin}${esFullPath}`;
+const enUrl = `${siteOrigin}${enFullPath}`;
 const ogImageUrl = `${siteOrigin}${person.photo}`;
 ---
 
@@ -91,7 +94,7 @@ const ogImageUrl = `${siteOrigin}${person.photo}`;
       {lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}
     </a>
 
-    <Navbar lang={lang} esPath={esPath} enPath={enPath} />
+    <Navbar lang={lang} esPath={esFullPath} enPath={enFullPath} />
 
     <main id="main-content" class="flex-1">
       <slot />

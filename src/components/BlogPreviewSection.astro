@@ -13,7 +13,8 @@ const posts = (await getCollection('blog'))
   .filter((post) => !post.data.draft && post.data.lang === lang)
   .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 
-const blogBase = lang === 'es' ? '/blog' : '/en/blog';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const blogBase = lang === 'es' ? `${base}/blog` : `${base}/en/blog`;
 
 function stripLangPrefix(id: string): string {
   return id.replace(/^(es|en)\//, '');

@@ -5,7 +5,7 @@ export const person = {
   email: 'denicoangel@gmail.com',
   linkedin: 'https://www.linkedin.com/in/angel-eduardo-bauste-de-nicolais-60b700368',
   github: 'https://github.com/Bania1',
-  photo: '/images/angel.jpg',
+  photo: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/angel.jpg`,
 };
 
 export interface ExperienceItem {

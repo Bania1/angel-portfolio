@@ -12,7 +12,8 @@ interface Props {
 const { post, lang } = Astro.props;
 const { Content } = await render(post);
 const t = uiStrings[lang].blog;
-const blogHref = lang === 'es' ? '/blog' : '/en/blog';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const blogHref = lang === 'es' ? `${base}/blog` : `${base}/en/blog`;
 
 const dateLabel = post.data.pubDate.toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US', {
   year: 'numeric',

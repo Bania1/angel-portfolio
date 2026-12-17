@@ -14,9 +14,10 @@ const posts = (await getCollection('blog'))
   .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 
 const categories = Array.from(new Set(posts.map((p) => p.data.category)));
-const blogBase = lang === 'es' ? '/blog' : '/en/blog';
-const homeHref = lang === 'es' ? '/' : '/en/';
-const altBlogHref = lang === 'es' ? '/en/blog' : '/blog';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const blogBase = lang === 'es' ? `${base}/blog` : `${base}/en/blog`;
+const homeHref = lang === 'es' ? `${base}/` : `${base}/en/`;
+const altBlogHref = lang === 'es' ? `${base}/en/blog` : `${base}/blog`;
 const altBlogLabel =
   lang === 'es' ? 'Artículos en inglés (/en/blog)' : 'Spanish articles (/blog)';
 
